@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ENABLE_LANGUAGE=${ENABLE_LANGUAGE:-true}
+      - MODEL_CACHE_DIR=/app/.model_cache
+    volumes:
+      - model_cache:/app/.model_cache
+
+volumes:
+  model_cache:
